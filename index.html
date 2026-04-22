@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hari Ibu 💖</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Comic Sans MS', cursive;
+        background: black;
+        color: white;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    h1 {
+        color: hotpink;
+        margin-top: 50px;
+    }
+
+    .container {
+        margin-top: 50px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 20px;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background: hotpink;
+        color: black;
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.2);
+    }
+
+    #noBtn {
+        background: #333;
+        color: white;
+        position: absolute;
+    }
+
+    .message {
+        margin-top: 30px;
+        font-size: 22px;
+        color: pink;
+    }
+
+    .sticker {
+        font-size: 50px;
+        position: absolute;
+        animation: float 5s infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-30px); }
+        100% { transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>💖 Selamat Hari Ibu 💖</h1>
+<p>Kamu sayang ibu nggak? 😏</p>
+
+<div class="container">
+    <button id="yesBtn">YES 💕</button>
+    <button id="noBtn">NO 😈</button>
+</div>
+
+<div class="message" id="message"></div>
+
+<!-- Stiker -->
+<div class="sticker" style="left:10%; top:20%;">💖</div>
+<div class="sticker" style="left:80%; top:30%;">🌸</div>
+<div class="sticker" style="left:20%; top:70%;">🐻</div>
+<div class="sticker" style="left:70%; top:80%;">✨</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+
+const noMessages = [
+    "Yakin nih? 😭",
+    "Masa sih nggak sayang ibu? 🥺",
+    "Coba pikir lagi deh 😏",
+    "Ibu sedih loh 😢",
+    "Jangan gitu dong 😤",
+    "Klik YES aja deh 😆",
+];
+
+let index = 0;
+
+// Tombol NO kabur + ubah pesan
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    message.innerText = noMessages[index % noMessages.length];
+    index++;
+});
+
+// Klik YES
+yesBtn.addEventListener("click", () => {
+    message.innerHTML = "💖 Aww kamu anak baik! 💖<br>Ibu pasti bangga sama kamu 😍";
+    document.body.style.background = "#ff69b4";
+});
+</script>
+
+</body>
+</html>
